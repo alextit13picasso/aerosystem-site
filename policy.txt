@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Hedgehog Hideaway</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #FFF6E5;
+            color: #3B2A20;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+        .lang-switch {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .lang-switch button {
+            background: #E8833A;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 6px;
+        }
+        .lang-switch button.secondary {
+            background: #7A6552;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(59, 42, 32, 0.08);
+        }
+        h1 { margin-top: 0; font-size: 26px; }
+        h2 { font-size: 19px; margin-top: 24px; color: #3B2A20; }
+        p, li { color: #4A382C; font-size: 15px; }
+        a { color: #C96A25; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="lang-switch">
+    <button id="btn-en" onclick="setLang('en')">English</button>
+    <button id="btn-ru" class="secondary" onclick="setLang('ru')">Русский</button>
+</div>
+
+<div class="card" id="content-en">
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> November 22, 2026<br>
+    <strong>Application:</strong> Hedgehog Hideaway (Android)</p>
+
+    <p>This Privacy Policy describes how <strong>Hedgehog Hideaway</strong> ("we", "our", or "the App") handles user information. We respect your privacy and collect only the minimum data necessary to operate the game, display advertisements, and process in-app purchases.</p>
+
+    <h2>1. Information We Collect</h2>
+    <p>The App itself does not require account registration and does not collect your name, address, or phone number. Game progress and settings are stored locally on your device.</p>
+    <p>However, the App uses third-party services that may collect device identifiers and usage data:</p>
+    <ul>
+        <li><strong>Advertising Identifiers (Google Advertising ID):</strong> Used to serve relevant or non-personalized ads, limit ad frequency, and prevent fraud.</li>
+        <li><strong>Device & Technical Data:</strong> Device model, OS version, IP address (for approximate country/region detection), language settings, and crash diagnostics.</li>
+        <li><strong>Purchase History:</strong> Transaction tokens and purchase status processed via Google Play Billing (we do not have access to your credit card or payment details).</li>
+    </ul>
+
+    <h2>2. Third-Party Services</h2>
+    <p>We integrate the following third-party SDKs, each governed by its own Privacy Policy:</p>
+    <ul>
+        <li><strong>Appodeal (Ad Mediation):</strong> Used to display interstitial and rewarded video ads. Appodeal and its advertising partners may process device data in accordance with GDPR and CCPA. <a href="https://appodeal.com" target="_blank">Appodeal Privacy Policy</a>.</li>
+        <li><strong>Google Play Services & Google Play Billing:</strong> Used for app distribution, crash reporting, and processing in-app purchases ("Remove Ads" and "Hint Packs"). <a href="https://google.com" target="_blank">Google Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>3. Your Privacy Rights (GDPR & CCPA)</h2>
+    <p>Depending on your region (such as the EEA, UK, or California, USA), you have the right to opt out of personalized advertising or data sharing:</p>
+    <ul>
+        <li>Upon first launch in applicable regions, a consent dialog (Stack Consent Manager) allows you to manage your ad preferences.</li>
+        <li>You can reset or disable your Advertising ID at any time in your Android device settings (<em>Settings &gt; Google &gt; Ads</em>).</li>
+    </ul>
+
+    <h2>4. Children's Privacy</h2>
+    <p>Hedgehog Hideaway is intended for a general audience (ages 13 and older). We do not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your country).</p>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.</p>
+
+    <h2>6. Contact Us</h2>
+    <p>If you have any questions regarding this Privacy Policy or your data, please contact us at:<br>
+    Email: <a href="mailto:[YOUR_SUPPORT_EMAIL]">[YOUR_SUPPORT_EMAIL]</a></p>
+</div>
+
+<div class="card hidden" id="content-ru">
+    <h1>Политика конфиденциальности</h1>
+    <p><strong>Дата вступления в силу:</strong> 22 ноября 2026 г.<br>
+    <strong>Приложение:</strong> Hedgehog Hideaway / Ёжики в укрытии (Android)</p>
+
+    <p>Настоящая Политика конфиденциальности описывает, как приложение <strong>Hedgehog Hideaway</strong> («мы», «наш» или «Приложение») обрабатывает информацию пользователей. Мы уважаем вашу конфиденциальность и используем только минимально необходимые данные для работы игры, показа рекламы и обработки встроенных покупок.</p>
+
+    <h2>1. Какие данные собираются</h2>
+    <p>Само Приложение не требует регистрации аккаунта и не запрашивает ваше имя, адрес или номер телефона. Игровой прогресс и настройки хранятся локально на вашем устройстве.</p>
+    <p>Тем не менее Приложение использует сторонние сервисы, которые могут автоматически собирать технические идентификаторы:</p>
+    <ul>
+        <li><strong>Рекламный идентификатор (Google Advertising ID):</strong> Используется для показа рекламы, ограничения частоты показов и защиты от мошенничества.</li>
+        <li><strong>Технические данные устройства:</strong> Модель устройства, версия ОС Android, IP-адрес (для определения страны/региона), язык системы и отчёты о сбоях.</li>
+        <li><strong>Данные о покупках:</strong> Статус и токены транзакций через Google Play Billing (у нас нет доступа к данным вашей банковской карты).</li>
+    </ul>
+
+    <h2>2. Сторонние сервисы</h2>
+    <p>В Приложении используются следующие сторонние SDK:</p>
+    <ul>
+        <li><strong>Appodeal (рекламная медиация):</strong> Используется для показа межстраничной рекламы и рекламы за вознаграждение. <a href="https://appodeal.com" target="_blank">Политика конфиденциальности Appodeal</a>.</li>
+        <li><strong>Google Play Services и Google Play Billing:</strong> Используются для распространения приложения, аналитики сбоев и обработки покупок («Убрать рекламу», «Пакет подсказок»). <a href="https://google.com" target="_blank">Политика конфиденциальности Google</a>.</li>
+    </ul>
+
+    <h2>3. Управление конфиденциальностью (GDPR и CCPA)</h2>
+    <p>В зависимости от вашего региона (ЕЭЗ, Великобритания, Калифорния/США и др.) вы можете отказаться от персонализированной рекламы:</p>
+    <ul>
+        <li>При первом запуске в соответствующих регионах отображается окно управления согласием (Stack Consent Manager).</li>
+        <li>Вы можете в любой момент сбросить или отключить рекламный идентификатор в настройках вашего Android-устройства (<em>Настройки &gt; Google &gt; Реклама</em>).</li>
+    </ul>
+
+    <h2>4. Конфиденциальность детей</h2>
+    <p>Игра Hedgehog Hideaway предназначена для аудитории от 13 лет и старше (13+). Мы сознательно не собираем персональные данные детей младше 13 лет.</p>
+
+    <h2>5. Изменения в Политике</h2>
+    <p>Мы можем периодически обновлять данную Политику конфиденциальности. Актуальная версия всегда доступна на этой странице.</p>
+
+    <h2>6. Контакты</h2>
+    <p>По всем вопросам, связанным с конфиденциальностью, свяжитесь с нами по электронной почте:<br>
+    Email: <a href="mailto:[YOUR_SUPPORT_EMAIL]">[YOUR_SUPPORT_EMAIL]</a></p>
+</div>
+
+<script>
+    function setLang(lang) {
+        document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+        document.getElementById('content-ru').classList.toggle('hidden', lang !== 'ru');
+        document.getElementById('btn-en').classList.toggle('secondary', lang !== 'en');
+        document.getElementById('btn-ru').classList.toggle('secondary', lang !== 'ru');
+    }
+    if (navigator.language && navigator.language.startsWith('ru')) {
+        setLang('ru');
+    }
+</script>
+</body>
+</html>
