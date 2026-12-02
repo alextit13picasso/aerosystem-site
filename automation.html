@@ -229,6 +229,12 @@ Custom event already wired: "Form Submit".
   @media (min-width: 640px) {
     .hero-ctas { flex-direction: row; max-width: none; }
   }
+  .hero-trust {
+    margin: 22px 0 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .85);
+  }
 
   /* ---------- sections ---------- */
   .section { padding: 64px 0; }
@@ -692,6 +698,7 @@ Custom event already wired: "Form Submit".
         <a class="btn" href="#get-started">Get started</a>
         <a class="btn btn--ghost-light" href="#how-it-works">See how it works</a>
       </div>
+      <p class="hero-trust">Free setup for the first 3 businesses &middot; No contracts &middot; All by text, no calls</p>
     </div>
   </section>
 
@@ -875,15 +882,23 @@ Custom event already wired: "Form Submit".
         </details>
         <details>
           <summary>Do I need to change my phone number?</summary>
-          <p>No. You keep your number and your phone. I&#8217;ll confirm the details for your setup when we talk.</p>
+          <p>No. You keep your number and your phone. I&#8217;ll confirm the details when we set it up.</p>
         </details>
         <details>
           <summary>How long does setup take?</summary>
-          <p>One short conversation and a quick test call, then you&#8217;re live.</p>
+          <p>A few quick questions in writing and a test message, then you&#8217;re live.</p>
+        </details>
+        <details>
+          <summary>Do I have to get on a phone call?</summary>
+          <p>No. I work by text and email, so it fits between your jobs. You answer a few quick questions in writing, I set everything up, and we test it with a test message.</p>
         </details>
         <details>
           <summary>What does it cost?</summary>
-          <p>Pricing is simple. Send the form below and I&#8217;ll send it over.</p>
+          <p>The first 3 businesses get setup free. After that it&#8217;s a simple flat price, and I tell you the number before we start. No contracts.</p>
+        </details>
+        <details>
+          <summary>What happens after I send the form?</summary>
+          <p>I message you within 24 hours with a few quick questions about how your calls come in. Then I set everything up and send you a test.</p>
         </details>
         <details>
           <summary>Is this only for certain kinds of businesses?</summary>
@@ -897,7 +912,7 @@ Custom event already wired: "Form Submit".
   <section class="section section--alt" id="get-started">
     <div class="container container--narrow">
       <p class="eyebrow">Get started</p>
-      <h2>Tell me about your business.</h2>
+      <h2>Claim your free setup</h2>
       <p class="lede">Fill this in and I&#8217;ll message you within 24 hours.</p>
 
       <div class="form-card">
@@ -914,8 +929,8 @@ Custom event already wired: "Form Submit".
           </div>
 
           <div class="field">
-            <label for="phone">Phone / WhatsApp</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
+            <label for="phone">How should I message you? (text or email)</label>
+            <input type="text" id="phone" name="phone" required>
             <p class="field-error" id="phone-error" hidden></p>
           </div>
 
@@ -940,7 +955,7 @@ Custom event already wired: "Form Submit".
             <textarea id="message" name="message" rows="4"></textarea>
           </div>
 
-          <button class="btn btn--block" type="submit" id="submit-btn">Send</button>
+          <button class="btn btn--block" type="submit" id="submit-btn">Send request</button>
           <p class="form-note">No spam. Your details are only used to reply to you.</p>
         </form>
 
@@ -970,7 +985,7 @@ Custom event already wired: "Form Submit".
 
 <div class="mobile-cta" id="mobile-cta">
   <div class="mobile-cta-inner">
-    <a class="btn" href="#get-started">Get started</a>
+    <a class="btn js-email-btn" href="mailto:alex@aerosystem.tech">Email me</a>
   </div>
 </div>
 
@@ -982,7 +997,7 @@ Custom event already wired: "Form Submit".
      CONFIG — every editable value lives here.
      ------------------------------------------------------------------ */
   var CONFIG = {
-    // Contact email (also used as the fallback in the error message)
+    // Contact email (used by the "Email me" buttons and the error fallback)
     EMAIL: "alex@aerosystem.tech",
 
     // Formspree endpoint (from your old automation.html)
@@ -1004,6 +1019,9 @@ Custom event already wired: "Form Submit".
     $$(".js-email-link").forEach(function (link) {
       link.href = "mailto:" + CONFIG.EMAIL;
       link.textContent = CONFIG.EMAIL;
+    });
+    $$(".js-email-btn").forEach(function (link) {
+      link.href = "mailto:" + CONFIG.EMAIL;
     });
     var year = $("#year");
     if (year) { year.textContent = String(new Date().getFullYear()); }
@@ -1173,9 +1191,9 @@ Custom event already wired: "Form Submit".
 
       var phone = phoneInput.value.trim();
       if (!phone) {
-        setFieldError(phoneInput, "Please add a phone or WhatsApp number.");
+        setFieldError(phoneInput, "Please tell me how to message you.");
         valid = false;
-      } else if (digitsOnly(phone).length < 7) {
+      } else if (phone.indexOf("@") === -1 && digitsOnly(phone).length < 7) {
         setFieldError(phoneInput, "That number looks too short — please check it.");
         valid = false;
       } else { setFieldError(phoneInput, ""); }
