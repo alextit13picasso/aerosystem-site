@@ -1,107 +1,1256 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Automation — Aerosystem</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2RCZG1NW7D"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-2RCZG1NW7D');
-    </script>
-    <link rel="alternate" hreflang="en" href="https://aerosystem.tech" />
-    <link rel="alternate" hreflang="ru" href="https://aerosystem.tech" />
-    <link rel="alternate" hreflang="x-default" href="https://aerosystem.tech" />
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aerosystem — Never lose a customer to a missed call</title>
 
+<meta name="description" content="Aerosystem makes sure small service businesses never lose a customer to a missed call. When you can't pick up, the caller gets a text back and the job gets booked.">
+
+<link rel="canonical" href="https://aerosystem.tech/automation.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aerosystem — Never lose a customer to a missed call">
+<meta property="og:description" content="Aerosystem makes sure small service businesses never lose a customer to a missed call. When you can't pick up, the caller gets a text back and the job gets booked.">
+<meta property="og:url" content="https://aerosystem.tech/automation.html">
+<!-- og:image must be an absolute URL for crawlers -->
+<meta property="og:image" content="https://aerosystem.tech/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aerosystem — Never lose a customer to a missed call">
+<meta name="twitter:description" content="Aerosystem makes sure small service businesses never lose a customer to a missed call. When you can't pick up, the caller gets a text back and the job gets booked.">
+<meta name="twitter:image" content="https://aerosystem.tech/assets/og.jpg">
+<meta name="theme-color" content="#FAFAF7">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='32' y='45' font-family='Arial, sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Plausible analytics (optional). Uncomment and set your domain to enable:
+<script defer data-domain="aerosystem.tech" src="https://plausible.io/js/script.js"></script>
+Custom event already wired: "Form Submit".
+-->
+
+<style>
+  /* ---------- base ---------- */
+  :root {
+    --bg: #FAFAF7;
+    --ink: #14161A;
+    --muted: #4A4F57;
+    --accent: #2563EB;
+    --accent-dark: #1D4ED8;
+    --accent-soft: #EAF0FE;
+    --card: #FFFFFF;
+    --line: #E5E4DE;
+    --alt: #F3F2ED;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(20, 22, 26, .07);
+    --max: 1100px;
+    --nav-h: 64px;
+    --red: #B42318;
+    --green: #0E7A55;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 18px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 18px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); }
+  p { margin: 0 0 16px; }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -80px;
+    z-index: 100;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .container {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .container--narrow { max-width: 720px; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .65; cursor: not-allowed; }
+  .btn--ghost-light {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, .75);
+    color: #fff;
+  }
+  .btn--ghost-light:hover { background: rgba(255, 255, 255, .14); }
+  .btn--small { min-height: 44px; padding: 10px 16px; font-size: 16px; }
+  .btn--block { width: 100%; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 250, 247, .94);
+    border-bottom: 1px solid var(--line);
+  }
+  @supports (backdrop-filter: blur(8px)) {
+    .nav { background: rgba(250, 250, 247, .82); backdrop-filter: blur(8px); }
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: var(--nav-h);
+  }
+  .brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 4px;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  @media (min-width: 860px) {
+    .nav-links { display: flex; gap: 28px; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: min(86vh, 720px);
+    padding: 88px 0 72px;
+    background: #10151F;
+    color: #fff;
+  }
+  @supports (height: 100svh) {
+    .hero { min-height: min(86svh, 720px); }
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    background: #10151F url("assets/poster.jpg") center / cover no-repeat;
+  }
+  .hero-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero--no-video .hero-media video { display: none; }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 21, 31, .55) 0%, rgba(16, 21, 31, .88) 100%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-kicker {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #BFDBFE;
+  }
+  .hero h1 {
+    margin: 0 0 18px;
+    max-width: 820px;
+    font-size: clamp(32px, 7vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    font-weight: 800;
+  }
+  .hero-sub {
+    margin: 0 0 30px;
+    max-width: 620px;
+    font-size: clamp(18px, 2.6vw, 21px);
+    color: rgba(255, 255, 255, .92);
+  }
+  .hero-ctas { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+  @media (min-width: 640px) {
+    .hero-ctas { flex-direction: row; max-width: none; }
+  }
+
+  /* ---------- sections ---------- */
+  .section { padding: 64px 0; }
+  @media (min-width: 768px) {
+    .section { padding: 96px 0; }
+  }
+  .section--alt { background: var(--alt); }
+  .section[id] { scroll-margin-top: calc(var(--nav-h) + 18px); }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(26px, 4.5vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    font-weight: 800;
+  }
+  h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; font-weight: 700; }
+  .lede {
+    margin: 0 0 34px;
+    max-width: 640px;
+    font-size: clamp(18px, 2.4vw, 20px);
+    color: var(--muted);
+  }
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ---------- cards ---------- */
+  .card-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) {
+    .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .card-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 17px; }
+
+  /* ---------- how it works ---------- */
+  .how-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) {
+    .how-grid { grid-template-columns: 1fr minmax(280px, 340px); gap: 56px; }
+  }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .step {
+    display: flex;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .step-num {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #C7D8FA;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .step.is-active {
+    background: var(--card);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .step.is-active .step-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step p { margin: 0; color: var(--muted); font-size: 17px; }
+
+  .phone-wrap { display: flex; justify-content: center; }
+  @media (max-width: 899px) {
+    .phone-wrap { order: -1; }
+  }
+  .phone {
+    width: min(270px, 74vw);
+    padding: 12px;
+    border-radius: 42px;
+    background: #14161A;
+    box-shadow: 0 30px 60px -20px rgba(20, 22, 26, .4);
+  }
+  .phone-frame {
+    position: relative;
+    border-radius: 32px;
+    overflow: hidden;
+    aspect-ratio: 9 / 19;
+    background: #F5F5F7;
+  }
+  .phone-notch {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 20px;
+    border-radius: 12px;
+    background: #14161A;
+    z-index: 3;
+  }
+  .phone-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 44px 14px 14px;
+    overflow: hidden;
+  }
+  .phone-header { display: flex; align-items: center; gap: 8px; }
+  .phone-avatar {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .phone-name { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+  .missed {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(20, 22, 26, .08);
+  }
+  .missed-icon {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #FDE8E8;
+    color: #D92D20;
+  }
+  .missed-icon svg { width: 18px; height: 18px; }
+  .missed-text { display: flex; flex-direction: column; }
+  .missed-text strong { font-size: 15px; line-height: 1.25; }
+  .missed-text span { font-size: 13px; color: var(--muted); }
+
+  .chat { display: flex; flex-direction: column; gap: 8px; }
+  .bubble {
+    max-width: 84%;
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .bubble--business {
+    align-self: flex-end;
+    background: var(--accent);
+    color: #fff;
+    border-bottom-right-radius: 6px;
+  }
+  .bubble--customer {
+    align-self: flex-start;
+    background: #E9E9EB;
+    color: var(--ink);
+    border-bottom-left-radius: 6px;
+  }
+  .bubble--typing {
+    align-self: flex-start;
+    display: flex;
+    gap: 4px;
+    padding: 12px;
+    background: #E9E9EB;
+  }
+  .bubble--typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8E8E93;
+    animation: dotBlink 1s infinite;
+  }
+  .bubble--typing span:nth-child(2) { animation-delay: .15s; }
+  .bubble--typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes dotBlink {
+    0%, 80%, 100% { opacity: .25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-2px); }
+  }
+  .booking {
+    align-self: stretch;
+    margin: 0;
+    padding: 12px;
+    border-radius: 12px;
+    border-left: 4px solid var(--green);
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(20, 22, 26, .12);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* demo states: only active once JS arms the screen, so it works without JS too */
+  .phone-screen.is-armed [data-phase] { display: none; }
+  .phone-screen.is-armed [data-phase].is-on {
+    display: block;
+    animation: phaseIn .35s cubic-bezier(.22, .9, .3, 1.15) both;
+  }
+  .phone-screen.is-armed .missed.is-on,
+  .phone-screen.is-armed .bubble--typing.is-on { display: flex; }
+  @keyframes phaseIn {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- chips ---------- */
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .chips li {
+    padding: 12px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: 0 2px 8px rgba(20, 22, 26, .05);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* ---------- about ---------- */
+  .about-grid { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 800px) {
+    .about-grid { grid-template-columns: 320px 1fr; gap: 48px; }
+  }
+  .photo-frame {
+    position: relative;
+    width: min(320px, 100%);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: linear-gradient(135deg, #DBEAFE, #93C5FD);
+    box-shadow: var(--shadow);
+  }
+  .photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 72px;
+    font-weight: 800;
+    color: #1E40AF;
+    opacity: .8;
+  }
+  .photo-frame img { position: relative; width: 100%; height: 100%; object-fit: cover; }
+  .photo-frame img.is-missing { display: none; }
+
+  /* ---------- offer ---------- */
+  .offer-card {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 32px 24px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 640px) {
+    .offer-card { padding: 44px 40px; }
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
+  details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+  }
+  details[open] summary::after { transform: rotate(-135deg); }
+  details p { margin: 0; padding: 0 20px 20px; color: var(--muted); }
+
+  /* ---------- form ---------- */
+  .form-card {
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 640px) {
+    .form-card { padding: 32px; }
+  }
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .field label { font-size: 17px; font-weight: 600; }
+  input, select, textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 14px;
+    border: 1.5px solid #767C86;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 17px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: 3px solid rgba(37, 99, 235, .35);
+    outline-offset: 0;
+    border-color: var(--accent);
+  }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); }
+  .field-error { margin: 0; color: var(--red); font-size: 15px; font-weight: 500; }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-note { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .form-success {
+    padding: 24px;
+    border: 1px solid #ABEFC6;
+    border-radius: var(--radius);
+    background: #ECFDF3;
+    color: #05603A;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .form-error {
+    padding: 18px;
+    border: 1px solid #FDA29B;
+    border-radius: var(--radius);
+    background: #FEF3F2;
+    color: #7A271A;
+  }
+  .form-error a { color: #7A271A; }
+
+  /* ---------- footer ---------- */
+  .footer {
+    padding: 44px 0 32px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .footer-inner { display: flex; flex-direction: column; gap: 16px; }
+  @media (min-width: 700px) {
+    .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+  .footer-brand { margin: 0; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .footer-links a { color: var(--ink); font-weight: 600; text-decoration: none; padding: 4px 0; }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-legal { margin: 0; font-size: 14px; }
+
+  /* ---------- sticky mobile CTA ---------- */
+  .mobile-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(250, 250, 247, .96);
+    border-top: 1px solid var(--line);
+    transition: transform .25s ease, opacity .25s ease;
+  }
+  @supports (backdrop-filter: blur(8px)) {
+    .mobile-cta { background: rgba(250, 250, 247, .9); backdrop-filter: blur(8px); }
+  }
+  .mobile-cta-inner { display: flex; gap: 10px; max-width: 520px; margin-inline: auto; }
+  .mobile-cta .btn { flex: 1 1 0; min-width: 0; }
+  .mobile-cta.is-hidden {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .mobile-cta { display: none; }
+  }
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
 <body>
 
-    <header class="site-header">
-        <div class="header-container">
-            <div class="logo">
-                <a href="/" class="logo-link" style="text-decoration: none;"><span class="logo-text">Aerosystem</span></a>
-            </div>
-            <nav class="main-nav">
-                <a href="/blog" class="nav-link">Blog</a>
-                <a href="/automation.html" class="nav-link">Automation</a>
-                <a href="/#contacts" class="nav-link">Contact</a>
-                <a href="/ru/" class="nav-link" style="font-weight: bold; color: var(--text-secondary); margin-left: 15px;">RU</a>
-            </nav>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a class="brand" href="https://aerosystem.tech">Aerosystem</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how-it-works">How it works</a>
+      <a href="#what-you-get">What you get</a>
+      <a href="#who-its-for">Who it&#8217;s for</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--small" href="#get-started">Get started</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/poster.jpg">
+        <source src="assets/demo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <p class="hero-kicker">Aerosystem</p>
+      <h1>Never lose a customer to a missed call.</h1>
+      <p class="hero-sub">You can&#8217;t answer every call while you&#8217;re working. Aerosystem makes sure the ones you miss still turn into booked jobs.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#get-started">Get started</a>
+        <a class="btn btn--ghost-light" href="#how-it-works">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="section" id="problem">
+    <div class="container">
+      <p class="eyebrow">The problem</p>
+      <h2>Every missed call is a customer lost.</h2>
+      <p class="lede">You&#8217;re not losing customers because they don&#8217;t want your service. You&#8217;re losing them because the phone rang at the wrong moment.</p>
+      <div class="card-grid card-grid--3">
+        <div class="card">
+          <h3>Your hands are full</h3>
+          <p>Mid-job, mid-move, mid-clean. You can&#8217;t stop what you&#8217;re doing to pick up.</p>
         </div>
-    </header>
-
-    <main class="site-main">
-        <div class="hero-block">
-            <div class="container">
-                <h1>Stop Losing Leads. Automate Your Business.</h1>
-                <p>We build simple, bulletproof automation systems that help service businesses capture inquiries,
-                    respond faster, and manage new customers without standard manual work. No complex software, no tech
-                    debt—just operations running on autopilot.</p>
-            </div>
+        <div class="card">
+          <h3>Callers don&#8217;t wait</h3>
+          <p>If nobody answers, they don&#8217;t leave a message. They call the next name on the list.</p>
         </div>
+        <div class="card">
+          <h3>It adds up fast</h3>
+          <p>A missed call is a missed booking — and sometimes a customer you never get back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="container">
-            <section>
-                <h2>Core Automation Services</h2>
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section section--alt" id="how-it-works">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps. No new skills.</h2>
+      <p class="lede">Here&#8217;s what happens every time your phone rings and you can&#8217;t pick up.</p>
 
-                <p><strong>1. Lead Capture Automation:</strong> We sync your Facebook, Instagram, Google Business
-                    Profile, and website forms directly with your internal calendar or CRM. Every client inquiry from
-                    social media instantly creates an open ticket, preventing lost messages in cluttered DMs.</p>
+      <div class="how-grid">
+        <ol class="steps">
+          <li class="step" data-step="1">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>A call comes in while you&#8217;re working.</h3>
+              <p>Your hands are full, so it rings out. That&#8217;s exactly when customers give up and move on.</p>
+            </div>
+          </li>
+          <li class="step" data-step="2">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>A text goes back in seconds.</h3>
+              <p>Every missed caller hears from your business right away, asking what they need and when.</p>
+            </div>
+          </li>
+          <li class="step" data-step="3">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>The job gets booked.</h3>
+              <p>The back-and-forth happens without you. You just see the booking when it&#8217;s done.</p>
+            </div>
+          </li>
+        </ol>
 
-                <p><strong>2. Instant Customer Notifications:</strong> When a new booking or inquiry arrives, the system
-                    immediately drops a direct confirmation to the client via SMS or WhatsApp, while dispatching a push
-                    notification to your team's device with the job details, location, and schedule slot.</p>
-
-                <p><strong>3. Automated Follow-Ups:</strong> We set up hands-free post-service workflows. The system
-                    automatically requests text reviews on Google/Yelp 2 hours after a job is completed and triggers
-                    scheduled reminders for recurring services (laundry cycles, detailing routines, seasonal window
-                    washing).</p>
-            </section>
-
-            <section>
-                <h2>Designed for High-Volume Service Businesses</h2>
-                <p>Our solutions are engineered specifically for operations that depend on rapid booking turnarounds:
-                    <strong>commercial laundries, auto detailing shops, window cleaning operations, pet grooming salons,
-                        and moving companies.</strong> We remove the administrative friction so you can focus entirely
-                    on delivering the physical service.
-                </p>
-                <p>To eliminate manual booking overhead and secure your inbound leads, submit your business objectives
-                    using the form below or reach us directly at alex@aerosystem.tech.</p>
-            </section>
-
-            <form class="contact-form" action="https://formspree.io/f/mzedalyy" method="POST">
-                <input type="hidden" name="_language" value="en">
-                <div class="form-group">
-                    <label for="email">Corporate Email</label>
-                    <input type="email" id="email" name="email" required placeholder="name@company.com">
+        <div class="phone-wrap">
+          <div class="phone" aria-hidden="true">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen" id="phone-screen">
+                <div class="phone-header">
+                  <span class="phone-avatar">A</span>
+                  <span class="phone-name">Aerosystem</span>
                 </div>
-                <div class="form-group">
-                    <label for="message">System Status & Objectives</label>
-                    <textarea id="message" name="message" rows="5" required
-                        placeholder="Infrastructure Status & Automation Goals..."></textarea>
-                </div>
-                <button type="submit" class="submit-btn">Submit Request</button>
-            </form>
-        </div>
-    </main>
 
-    <footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-info">
-                <p>По всем вопросам: <a href="mailto:alex@aerosystem.tech">alex@aerosystem.tech</a></p>
+                <div class="missed" data-phase="missed">
+                  <span class="missed-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 1l-6 6"></path>
+                      <path d="M17 1h6v6"></path>
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </span>
+                  <span class="missed-text">
+                    <strong>Missed call</strong>
+                    <span>(555) 019-2231</span>
+                  </span>
+                </div>
+
+                <div class="chat">
+                  <p class="bubble bubble--business" data-phase="msg1">Hi! Sorry we missed you, we&#8217;re on a job. What do you need and when?</p>
+                  <p class="bubble bubble--typing" data-phase="typing"><span></span><span></span><span></span></p>
+                  <p class="bubble bubble--customer" data-phase="msg2">Deep clean for a 2-bedroom, Tuesday morning?</p>
+                  <p class="booking" data-phase="booked">✅ Job booked — Tue 9:00 AM — Deep clean</p>
+                </div>
+              </div>
             </div>
-            <div class="footer-social">
-                <a href="https://www.threads.com/@le.xus470" target="_blank" rel="noopener">Threads</a>
-                <a href="https://www.reddit.com/user/Useful_Mode1799/" target="_blank" rel="noopener">Reddit</a>
-            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT YOU GET ============ -->
+  <section class="section" id="what-you-get">
+    <div class="container">
+      <p class="eyebrow">What you get</p>
+      <h2>Simple by design.</h2>
+      <p class="lede">No dashboards to check, no apps to learn. It just works while you work.</p>
+      <div class="card-grid card-grid--2">
+        <div class="card">
+          <h3>A text back, every time</h3>
+          <p>Whenever a call is missed, the caller hears from your business right away.</p>
+        </div>
+        <div class="card">
+          <h3>Conversations, handled</h3>
+          <p>A simple back-and-forth finds out what they need and when they need it.</p>
+        </div>
+        <div class="card">
+          <h3>Bookings, written down</h3>
+          <p>The job lands with the details you need — no notes lost on scraps of paper.</p>
+        </div>
+        <div class="card">
+          <h3>Nothing new to learn</h3>
+          <p>Keep your current number and your current phone. That&#8217;s the whole setup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO IT'S FOR ============ -->
+  <section class="section section--alt" id="who-its-for">
+    <div class="container">
+      <p class="eyebrow">Who it&#8217;s for</p>
+      <h2>Built for people who work with their hands.</h2>
+      <p class="lede">If your work keeps you away from the phone, this is for you.</p>
+      <ul class="chips">
+        <li>Movers</li>
+        <li>House cleaning</li>
+        <li>Car detailing</li>
+        <li>Auto repair</li>
+        <li>Pet grooming</li>
+        <li>Window cleaning</li>
+        <li>Laundry</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="photo-frame">
+          <span class="photo-fallback" aria-hidden="true">A</span>
+          <img src="assets/alex.jpg" alt="Alex, the person behind Aerosystem" loading="lazy" decoding="async" data-fallback>
+        </div>
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>Who&#8217;s behind Aerosystem</h2>
+          <p>Hi — I&#8217;m Alex. I built Aerosystem after watching service business owners lose job after job to calls nobody could pick up.</p>
+          <p>I keep it simple: you do the work, Aerosystem makes sure the phone never costs you a customer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OFFER ============ -->
+  <section class="section section--alt" id="offer">
+    <div class="container">
+      <div class="offer-card">
+        <p class="eyebrow">The offer</p>
+        <h2>Start this week.</h2>
+        <p>Tell me about your business and I&#8217;ll set it up for you.</p>
+        <a class="btn btn--block" href="#get-started" style="max-width: 320px; margin-inline: auto;">Get started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered.</h2>
+      <div class="faq">
+        <details>
+          <summary>What exactly does Aerosystem do?</summary>
+          <p>When you miss a call, Aerosystem texts the caller back for you and helps turn the conversation into a booked job.</p>
+        </details>
+        <details>
+          <summary>Do I need to change my phone number?</summary>
+          <p>No. You keep your number and your phone. I&#8217;ll confirm the details for your setup when we talk.</p>
+        </details>
+        <details>
+          <summary>How long does setup take?</summary>
+          <p>One short conversation and a quick test call, then you&#8217;re live.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Pricing is simple. Send the form below and I&#8217;ll send it over.</p>
+        </details>
+        <details>
+          <summary>Is this only for certain kinds of businesses?</summary>
+          <p>It&#8217;s built for service businesses: movers, cleaners, detailers, auto shops, groomers, window cleaners, laundries and more.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORM ============ -->
+  <section class="section section--alt" id="get-started">
+    <div class="container container--narrow">
+      <p class="eyebrow">Get started</p>
+      <h2>Tell me about your business.</h2>
+      <p class="lede">Fill this in and I&#8217;ll message you within 24 hours.</p>
+
+      <div class="form-card">
+        <form id="lead-form" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
+            <p class="field-error" id="phone-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="business-type">What kind of business?</label>
+            <select id="business-type" name="businessType" required>
+              <option value="" disabled selected>Choose one&#8230;</option>
+              <option value="Movers">Movers</option>
+              <option value="House cleaning">House cleaning</option>
+              <option value="Car detailing">Car detailing</option>
+              <option value="Auto repair">Auto repair</option>
+              <option value="Pet grooming">Pet grooming</option>
+              <option value="Window cleaning">Window cleaning</option>
+              <option value="Laundry">Laundry</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="field-error" id="business-type-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="message">Message (optional)</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+          </div>
+
+          <button class="btn btn--block" type="submit" id="submit-btn">Send</button>
+          <p class="form-note">No spam. Your details are only used to reply to you.</p>
+        </form>
+
+        <p class="form-success" id="form-success" role="status" tabindex="-1" hidden>Got it! I&#8217;ll message you within 24 hours.</p>
+
+        <p class="form-error" id="form-error" role="alert" hidden>
+          Sorry, something went wrong sending that. Please try again, or email me at
+          <a class="js-email-link" href="mailto:alex@aerosystem.tech">alex@aerosystem.tech</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">Aerosystem — never lose a customer to a missed call.</p>
+    <nav class="footer-links" aria-label="Contact">
+      <a class="js-email-link" href="mailto:alex@aerosystem.tech">alex@aerosystem.tech</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="footer-legal">© <span id="year">2026</span> Aerosystem</p>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobile-cta">
+  <div class="mobile-cta-inner">
+    <a class="btn" href="#get-started">Get started</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     CONFIG — every editable value lives here.
+     ------------------------------------------------------------------ */
+  var CONFIG = {
+    // Contact email (also used as the fallback in the error message)
+    EMAIL: "alex@aerosystem.tech",
+
+    // Formspree endpoint (from your old automation.html)
+    FORM_ENDPOINT: "https://formspree.io/f/mzedalyy"
+  };
+
+  /* Fires custom Plausible events once the snippet above is uncommented. */
+  function track(name) {
+    if (typeof window.plausible === "function") { window.plausible(name); }
+  }
+
+  function $(selector, root) { return (root || document).querySelector(selector); }
+  function $$(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
+
+  /* ---------- values driven by CONFIG ---------- */
+  function initContactLinks() {
+    $$(".js-email-link").forEach(function (link) {
+      link.href = "mailto:" + CONFIG.EMAIL;
+      link.textContent = CONFIG.EMAIL;
+    });
+    var year = $("#year");
+    if (year) { year.textContent = String(new Date().getFullYear()); }
+
+    $$("img[data-fallback]").forEach(function (img) {
+      img.addEventListener("error", function () { img.classList.add("is-missing"); });
+    });
+  }
+
+  /* ---------- motion preference ---------- */
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function onMotionChange(handler) {
+    if (typeof motionQuery.addEventListener === "function") {
+      motionQuery.addEventListener("change", handler);
+    } else if (typeof motionQuery.addListener === "function") {
+      motionQuery.addListener(handler);
+    }
+  }
+
+  /* ---------- hero video ---------- */
+  var hero = $(".hero");
+  var heroVideo = $(".hero video");
+  var videoFailed = false;
+
+  function refreshHeroVideo() {
+    if (!hero || !heroVideo) { return; }
+    if (videoFailed || motionQuery.matches) {
+      hero.classList.add("hero--no-video");
+      try { heroVideo.pause(); } catch (err) { /* noop */ }
+      return;
+    }
+    hero.classList.remove("hero--no-video");
+    var playing = heroVideo.play();
+    if (playing && typeof playing.catch === "function") {
+      playing.catch(function () { /* poster/gradient stays visible */ });
+    }
+  }
+
+  function initHeroVideo() {
+    if (!heroVideo) { return; }
+    function fail() { videoFailed = true; refreshHeroVideo(); }
+    heroVideo.addEventListener("error", fail);
+    var source = $("source", heroVideo);
+    if (source) { source.addEventListener("error", fail); }
+    if (heroVideo.networkState === 3) { videoFailed = true; } /* 3 = NETWORK_NO_SOURCE */
+    refreshHeroVideo();
+    onMotionChange(refreshHeroVideo);
+  }
+
+  /* ---------- animated phone demo ---------- */
+  var PHASES = ["missed", "msg1", "typing", "msg2", "booked"];
+  var demoTimers = [];
+  var demoObserver = null;
+  var demoSection = $("#how-it-works");
+  var phoneScreen = $("#phone-screen");
+  var stepItems = $$(".step");
+
+  function phaseEl(name) {
+    return phoneScreen ? phoneScreen.querySelector('[data-phase="' + name + '"]') : null;
+  }
+  function setPhase(name, on) {
+    var el = phaseEl(name);
+    if (el) { el.classList.toggle("is-on", on); }
+  }
+  function setActiveStep(step) {
+    stepItems.forEach(function (item) {
+      item.classList.toggle("is-active", item.getAttribute("data-step") === String(step));
+    });
+  }
+  function clearDemoTimers() {
+    demoTimers.forEach(function (id) { clearTimeout(id); });
+    demoTimers = [];
+  }
+  function resetDemoPhases() {
+    PHASES.forEach(function (name) { setPhase(name, false); });
+  }
+  function runDemo() {
+    if (!phoneScreen) { return; }
+    clearDemoTimers();
+    resetDemoPhases();
+    phoneScreen.classList.add("is-armed");
+    function at(ms, fn) { demoTimers.push(setTimeout(fn, ms)); }
+    at(0, function () { setPhase("missed", true); setActiveStep(1); });
+    at(1500, function () { setPhase("msg1", true); setActiveStep(2); });
+    at(3500, function () { setPhase("typing", true); });
+    at(4800, function () { setPhase("typing", false); setPhase("msg2", true); });
+    at(6800, function () { setPhase("booked", true); setActiveStep(3); });
+    at(12000, runDemo);
+  }
+  function showDemoFinal() {
+    if (!phoneScreen) { return; }
+    clearDemoTimers();
+    resetDemoPhases();
+    phoneScreen.classList.add("is-armed");
+    ["missed", "msg1", "msg2", "booked"].forEach(function (name) { setPhase(name, true); });
+    setActiveStep(3);
+  }
+  function startDemo() {
+    if (!demoSection || !phoneScreen) { return; }
+    if (!("IntersectionObserver" in window)) { runDemo(); return; }
+    if (demoObserver) { return; }
+    phoneScreen.classList.add("is-armed");
+    demoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { runDemo(); }
+        else { clearDemoTimers(); }
+      });
+    }, { threshold: 0.25 });
+    demoObserver.observe(demoSection);
+  }
+  function applyDemoMotion() {
+    if (motionQuery.matches) {
+      if (demoObserver) { demoObserver.disconnect(); demoObserver = null; }
+      showDemoFinal();
+    } else {
+      startDemo();
+    }
+  }
+
+  /* ---------- sticky mobile CTA ---------- */
+  function initMobileCta() {
+    var bar = $("#mobile-cta");
+    var formSection = $("#get-started");
+    if (!bar || !formSection || !("IntersectionObserver" in window)) { return; }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        bar.classList.toggle("is-hidden", entry.isIntersecting);
+      });
+    }, { threshold: 0.15 });
+    observer.observe(formSection);
+  }
+
+  /* ---------- lead form ---------- */
+  function initForm() {
+    var form = $("#lead-form");
+    if (!form) { return; }
+    var nameInput = $("#name");
+    var phoneInput = $("#phone");
+    var businessSelect = $("#business-type");
+    var submitButton = $("#submit-btn");
+    var successBox = $("#form-success");
+    var errorBox = $("#form-error");
+
+    function digitsOnly(value) { return value.replace(/[^0-9]/g, ""); }
+
+    function setFieldError(input, message) {
+      var error = document.getElementById(input.id + "-error");
+      if (!error) { return; }
+      if (message) {
+        error.textContent = message;
+        error.hidden = false;
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", error.id);
+      } else {
+        error.hidden = true;
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+      }
+    }
+
+    function validate() {
+      var valid = true;
+      if (!nameInput.value.trim()) {
+        setFieldError(nameInput, "Please enter your name.");
+        valid = false;
+      } else { setFieldError(nameInput, ""); }
+
+      var phone = phoneInput.value.trim();
+      if (!phone) {
+        setFieldError(phoneInput, "Please add a phone or WhatsApp number.");
+        valid = false;
+      } else if (digitsOnly(phone).length < 7) {
+        setFieldError(phoneInput, "That number looks too short — please check it.");
+        valid = false;
+      } else { setFieldError(phoneInput, ""); }
+
+      if (!businessSelect.value) {
+        setFieldError(businessSelect, "Please choose your business type.");
+        valid = false;
+      } else { setFieldError(businessSelect, ""); }
+
+      return valid;
+    }
+
+    [nameInput, phoneInput, businessSelect].forEach(function (input) {
+      function clear() { setFieldError(input, ""); }
+      input.addEventListener("input", clear);
+      input.addEventListener("change", clear);
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      errorBox.hidden = true;
+
+      /* Honeypot: if this hidden field was filled, silently pretend it worked. */
+      var honeypot = form.elements["website"];
+      if (honeypot && honeypot.value) {
+        form.hidden = true;
+        successBox.hidden = false;
+        return;
+      }
+
+      if (!validate()) {
+        var firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) { firstInvalid.focus(); }
+        return;
+      }
+
+      var originalLabel = submitButton.textContent;
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
+
+      var payload = {
+        name: nameInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        businessType: businessSelect.value,
+        message: form.elements["message"].value.trim(),
+        page: window.location.href
+      };
+
+      fetch(CONFIG.FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (response) {
+        if (!response.ok) { throw new Error("Request failed with status " + response.status); }
+        form.hidden = true;
+        successBox.hidden = false;
+        successBox.focus();
+        track("Form Submit");
+      }).catch(function () {
+        errorBox.hidden = false;
+      }).then(function () {
+        submitButton.disabled = false;
+        submitButton.textContent = originalLabel;
+      });
+    });
+  }
+
+  initContactLinks();
+  initHeroVideo();
+  applyDemoMotion();
+  onMotionChange(applyDemoMotion);
+  initMobileCta();
+  initForm();
+})();
+</script>
 
 </body>
-
 </html>
